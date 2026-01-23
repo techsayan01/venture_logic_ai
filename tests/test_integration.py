@@ -70,6 +70,11 @@ async def test_full_pipeline_flow():
         assert report["components"]["economic_viability"] == 85
         assert report["components"]["defensibility"] == 40
         
+        # Logic Validator Check
+        # Since margin is 80%, there should be no "Negative Unit Economics" failure
+        assert "logic_failures" in report
+        assert len(report["logic_failures"]) == 0
+        
         print("\nPipeline Test Passed! VCS Score calculated correctly.")
 
 if __name__ == "__main__":
